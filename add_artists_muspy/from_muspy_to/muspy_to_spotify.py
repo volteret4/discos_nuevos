@@ -12,6 +12,8 @@ import logging
 from typing import Dict, List, Optional
 import spotipy
 from spotipy.oauth2 import SpotifyOAuth
+import os
+MB_WS = os.environ.get("MB_BASE_URL", "http://127.0.0.1:8800/ws/2")  # mb_proxy (~/gits/pollo/mb_proxy)
 
 logging.basicConfig(level=logging.INFO)
 logger = logging.getLogger(__name__)
@@ -70,7 +72,7 @@ class MuspyToSpotifySync:
         time.sleep(self.musicbrainz_delay)
 
         try:
-            url = f"https://musicbrainz.org/ws/2/artist/{mbid}"
+            url = f"{MB_WS}/artist/{mbid}"
             params = {
                 'fmt': 'json',
                 'inc': 'url-rels'  # Include URL relationships (Spotify links)

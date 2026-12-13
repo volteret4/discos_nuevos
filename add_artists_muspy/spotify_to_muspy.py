@@ -13,6 +13,8 @@ from pathlib import Path
 from typing import Dict, List, Optional, Tuple
 import spotipy
 from spotipy.oauth2 import SpotifyOAuth
+import os
+MB_WS = os.environ.get("MB_BASE_URL", "http://127.0.0.1:8800/ws/2")  # mb_proxy (~/gits/pollo/mb_proxy)
 
 logging.basicConfig(level=logging.INFO)
 logger = logging.getLogger(__name__)
@@ -109,7 +111,7 @@ class SpotifyMuspySync:
             }
 
             response = requests.get(
-                'https://musicbrainz.org/ws/2/artist/',
+                MB_WS + '/artist/',
                 params=params,
                 headers=headers,
                 timeout=10
