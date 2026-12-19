@@ -17,13 +17,14 @@ import time
 
 import requests
 from dotenv import load_dotenv
+MB_WS = os.environ.get("MB_BASE_URL", "http://127.0.0.1:8800/ws/2")  # mb_proxy (~/gits/pollo/mb_proxy)
 
 load_dotenv()
 
 LASTFM_API_KEY = os.getenv("LASTFM_API_KEY")
 LASTFM_URL = os.environ.get("LASTFM_API_URL", "http://192.168.1.133:8770/2.0/")
 
-MUSICBRAINZ_URL = "https://musicbrainz.org/ws/2"
+MUSICBRAINZ_URL = MB_WS
 MB_HEADERS = {
     "User-Agent": "DiscosNuevosPanel/1.0 (+viciosmusicales@gmail.com)",
 }

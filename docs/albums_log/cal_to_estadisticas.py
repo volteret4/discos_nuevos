@@ -59,6 +59,7 @@ from xml.etree import ElementTree as ET
 import requests
 from dotenv import load_dotenv
 from icalendar import Calendar, Todo, vDatetime, vText
+MB_WS = os.environ.get("MB_BASE_URL", "http://127.0.0.1:8800/ws/2")  # mb_proxy (~/gits/pollo/mb_proxy)
 
 # ── Certifi opcional ──────────────────────────────────────────────────────────
 try:
@@ -92,7 +93,7 @@ AIRSONIC_USER        = os.getenv("AIRSONIC_USER",        "")
 AIRSONIC_PASS        = os.getenv("AIRSONIC_PASS",        "")
 AIRSONIC_API_VERSION = os.getenv("AIRSONIC_API_VERSION", "1.15.0")
 
-MB_BASE       = "https://musicbrainz.org/ws/2/"
+MB_BASE       = MB_WS + "/"
 MB_UA         = f"SyncMusic/2.0 ({MB_EMAIL})"
 MB_RATE_LIMIT = 1.5
 
