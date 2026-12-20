@@ -153,7 +153,7 @@ def _mb_get(path, params):
     params = dict(params)
     params["fmt"] = "json"
     try:
-        r = requests.get(f"{MUSICBRAINZ_URL}/{path}", params=params, headers=MB_HEADERS, timeout=15)
+        r = requests.get(f"{MUSICBRAINZ_URL}/{path}", params=params, headers=MB_HEADERS, timeout=600)
         time.sleep(1.0)
         if r.status_code != 200:
             return None

@@ -114,7 +114,7 @@ class SpotifyMuspySync:
                 MB_WS + '/artist/',
                 params=params,
                 headers=headers,
-                timeout=10
+                timeout=600
             )
 
             if response.status_code == 200:

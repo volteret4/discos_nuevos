@@ -81,7 +81,7 @@ class MuspyToSpotifySync:
                 'User-Agent': 'MuspySpotifySync/2.0 (your-email@domain.com)'
             }
 
-            response = requests.get(url, params=params, headers=headers, timeout=10)
+            response = requests.get(url, params=params, headers=headers, timeout=600)
 
             if response.status_code == 200:
                 return response.json()
