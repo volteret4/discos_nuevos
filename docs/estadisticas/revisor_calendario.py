@@ -11,7 +11,10 @@ import caldav
 from caldav.elements import dav
 import sys
 import os
-from dotenv import load_dotenv
+try:
+    from sopsdotenv import load_dotenv  # .env en claro o cifrado con sops
+except ImportError:
+    from dotenv import load_dotenv
 
 # Cargar variables de entorno desde archivo .env
 load_dotenv()
