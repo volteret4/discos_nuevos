@@ -8,6 +8,15 @@ from html_generator import generar_html, enrich_with_embeds
 from lastfm_info import get_full_info_cached
 import csv
 
+import requests
+
+try:
+    from sopsdotenv import load_dotenv  # .env o, si no está, .encrypted.env (sops)
+except ImportError:
+    from dotenv import load_dotenv
+
+load_dotenv()
+
 app = Flask(__name__)
 app.config['JSON_AS_ASCII'] = False
 
@@ -22,7 +31,7 @@ LASTFM_INFO_CACHE = "/home/pepe/Scripts/Musica/orpheus-api/lastfm_info_cache.jso
 # Rutas de los scripts de las acciones del header
 SCRIPT_CALENDARIO = "/home/pepe/Scripts/Musica/orpheus-api/main.sh"   # ← ajusta la ruta
 SCRIPT_ESCUCHADOS = "/home/pepe/Scripts/Musica/discos-nuevos/discos_escuchados_calendario.py"
-AIRSONIC_URL = "http://192.168.1.133:4040/rest/startScan?u=admin&p=j2WQMyQLX9n9ohkY2vXk&v=1.15.0&c=curl&f=json&fullScan=false"
+AIRSONIC_URL = os.getenv("AIRSONIC_URL", "http://192.168.1.133:4040").rstrip("/")
 
 # Configuración de logging
 logging.basicConfig(level=logging.INFO)
@@ -193,16 +202,23 @@ def delete_album():
 def actualizar_airsonic():
     """Lanza un escaneo en Airsonic"""
     try:
-        result = subprocess.run(
-            ['curl', '-s', AIRSONIC_URL],
-            capture_output=True, text=True, timeout=30
+        r = requests.get(
+            f"{AIRSONIC_URL}/rest/startScan",
+            params={"u": os.environ["AIRSONIC_USER"], "p": os.environ["AIRSONIC_PASS"], "v": "1.15.0",
+                    "c": "discos_nuevos", "f": "json", "fullScan": "false"},
+            timeout=30,
         )
-        if result.returncode != 0:
-            return jsonify({"error": result.stderr}), 500
+        r.raise_for_status()
         logger.info("Escaneo Airsonic lanzado correctamente")
-        return jsonify({"success": True, "message": "Escaneo iniciado en Airsonic", "response": result.stdout})
-    except subprocess.TimeoutExpired:
+        return jsonify({"success": True, "message": "Escaneo iniciado en Airsonic", "response": r.text})
+    except KeyError as e:
+        return jsonify({"error": f"Falta {e.args[0]} en el .env"}), 500
+    except requests.Timeout:
         return jsonify({"error": "Timeout al contactar con Airsonic"}), 500
+    except requests.RequestException as e:
+        # El mensaje de requests lleva la URL con la contraseña: solo se enseña el tipo de error.
+        logger.error("Error al contactar con Airsonic: %s", type(e).__name__)
+        return jsonify({"error": f"No se pudo contactar con Airsonic ({type(e).__name__})"}), 500
     except Exception as e:
         logger.error(f"Error en actualizar_airsonic: {e}")
         return jsonify({"error": str(e)}), 500

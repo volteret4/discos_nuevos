@@ -7,3 +7,4 @@ artist.txt
 *.env
 *encrypted*.env
 !example.env
+__pycache__/
