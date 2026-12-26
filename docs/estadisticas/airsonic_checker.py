@@ -11,7 +11,10 @@ import sys
 import os
 import unicodedata
 from urllib.parse import urljoin
-from dotenv import load_dotenv
+try:
+    from sopsdotenv import load_dotenv  # .env en claro o cifrado con sops
+except ImportError:
+    from dotenv import load_dotenv
 
 # Cargar variables de entorno desde .env
 load_dotenv()

@@ -14,7 +14,10 @@ import re
 from pathlib import Path
 from typing import Dict, List, Optional, Set, Tuple
 from collections import defaultdict, Counter
-from dotenv import load_dotenv
+try:
+    from sopsdotenv import load_dotenv  # .env en claro o cifrado con sops
+except ImportError:
+    from dotenv import load_dotenv
 import musicbrainzngs
 musicbrainzngs.set_hostname(os.environ.get("MB_PROXY", "127.0.0.1:8800"), use_https=False)  # mb_proxy
 musicbrainzngs.set_rate_limit(False)  # el ritmo lo pone mb_proxy

@@ -14,7 +14,10 @@ import feedparser
 import re
 from datetime import datetime, timezone, date
 from icalendar import Event, Calendar
-from dotenv import load_dotenv
+try:
+    from sopsdotenv import load_dotenv  # .env en claro o cifrado con sops
+except ImportError:
+    from dotenv import load_dotenv
 import os
 import getpass
 import argparse
