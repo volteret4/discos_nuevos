@@ -300,8 +300,9 @@ def create_caldav_event(client_url, username, password, calendar_name, event_dat
     principal = client.principal()
     calendars = principal.calendars()
 
-    # Buscar el calendario por nombre
-    calendar = next((c for c in calendars if c.name == calendar_name), None)
+    # Buscar el calendario por nombre o por la colección de la URL (que no cambia al renombrarlo)
+    calendar = next((c for c in calendars if c.name == calendar_name
+                     or str(c.url).rstrip("/").rsplit("/", 1)[-1] == client_url.rstrip("/").rsplit("/", 1)[-1]), None)
     if calendar is None:
         print(f"Calendar '{calendar_name}' not found. Creating a new one.")
         calendar = principal.make_calendar(name=calendar_name)
@@ -342,8 +343,9 @@ def get_calendar(client_url, username, password, calendar_name):
     principal = client.principal()
     calendars = principal.calendars()
 
-    # Buscar el calendario por nombre
-    calendar = next((c for c in calendars if c.name == calendar_name), None)
+    # Buscar el calendario por nombre o por la colección de la URL (que no cambia al renombrarlo)
+    calendar = next((c for c in calendars if c.name == calendar_name
+                     or str(c.url).rstrip("/").rsplit("/", 1)[-1] == client_url.rstrip("/").rsplit("/", 1)[-1]), None)
     if calendar is None:
         print(f"Calendar '{calendar_name}' not found.")
         return None
