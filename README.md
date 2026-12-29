@@ -2,9 +2,11 @@
 
 Con estos scripts puedes añadir los discos nuevos de los artistas que sigas en muspy a tu calendario
 
+**[Instalación](#instalación)** · **[Uso](#añade-discos-al-calendario)** · [Documentación](https://volteret4.github.io/docs/proyectos/discos_nuevos/)
+
 # Requisitos
 
-- Cuenta en muspy.con
+- Cuenta en muspy.com
 - Calendario en google, caldav o aplicación que acepte `.ics`
 - python 3
 - Paquetes python
@@ -124,12 +126,16 @@ GOOGLE_OAUTH_CREDENTIALS_FILE=
 
 # Instalación
 
+```bash
+git clone https://github.com/volteret4/discos_nuevos.git && cd discos_nuevos
+```
+
 Edita el archivo `requirements.txt` según los scripts que vayas a utilizar.
 
 Instala los paquetes elegidos con:
 
 ```
-pip install -f requirements.txt
+pip install -r requirements.txt
 ```
 
 # Añade discos al calendario
